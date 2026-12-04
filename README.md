@@ -1,4 +1,3 @@
-
 # 🦝 Revisiting Read-Driven Compaction in LSM-Trees
 
 **Observe read costs. Choose worthwhile compactions. Align with writes.**
@@ -9,17 +8,6 @@
 
 This repository contains the RocksDB-based implementation accompanying our
 **IEEE ICDE 2027 submission (Paper ID: 2123)**:
-
-## ✨ Revisiting Read-Driven Compaction in LSM-Trees
-
-📦 **This repository includes:**
-
-- 💻 **RACCOON implementation** built on RocksDB.
-- 📊 **Benchmark scripts** comparing RocksDB, RTC, and RACCOON.
-- ⚙️ **Build and experiment instructions** for a quick artifact evaluation.
-
-[🔍 Overview](#overview) · [🛠️ Build](#build) · [🚀 Quick start](#quick-start) ·
-[🧪 Benchmarks](#benchmarks) · [⚙️ Configuration](#configuration) · [📊 Results](#results)
 
 ---
 
@@ -43,8 +31,6 @@ workload settings. No external datasets are required.
 
 ---
 
-`<a id="build"></a>`
-
 ## 🛠️ Build Instructions
 
 The benchmark instructions below target **Linux** with Bash, GNU Make, Git,
@@ -67,3 +53,26 @@ high, reduce the number of parallel jobs. See [INSTALL.md](INSTALL.md) for
 additional build options and supported platforms.
 
 ---
+
+`<a id="quick-start"></a>`
+
+## 🚀 Quick Start
+
+After building `db_bench`, run `fillrandom` with RACCOON enabled from the
+repository root.
+
+```bash
+MODE=rac bash script/fillrandom.sh
+```
+
+The script enables RACCOON with `--enable_rac=true --rac_design_option=3` and
+performs 1,000,000 random writes by default. It then flushes the database, waits
+for compaction, and prints statistics. The database is created at
+`benchmark-data/rac` and the log is saved to
+`benchmark-results/manual/rac_fillrandom.*.log`.
+
+Set `NUM` to change the number of writes. Set `DB_ROOT` to a new directory to
+repeat the load, since the script requires a fresh database path.
+
+`fillrandom` loads the database. To exercise read-driven compaction afterward,
+run `MODE=rac bash script/readrandom.sh` with the same `DB_ROOT` and `NUM`.
